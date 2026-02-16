@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Welcome Section -->
+<div class="container-fluid py-5">
+    <div class="row justify-content-center text-center">
+        <div class="col-lg-8">
+            <div class="hero-section mb-5">
+                <h1 class="display-3 fw-bold mb-4">
+                    🌌 Welcome to <span class="text-primary">Quiz Universe</span>
+                </h1>
+                <p class="lead mb-5">Upload any PDF or Word → Get instant quizzes automatically! ✨</p>
+                <div class="d-flex flex-column flex-md-row gap-3 justify-content-center">
+                    <a href="{{ url_for('register') }}" class="btn btn-success btn-lg px-5 rounded-pill">
+                        <i class="fas fa-user-plus me-2"></i>Create Account
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg px-5 rounded-pill">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-file-pdf fa-3x text-danger mb-3"></i>
+                    <h5>📚 Upload PDF/Word</h5>
+                    <p class="text-muted">Any document, notes, textbook - we read it all!</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-magic fa-3x text-primary mb-3"></i>
+                    <h5>✨ Auto Quiz Magic</h5>
+                    <p class="text-muted">AI reads your file and creates questions instantly!</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-trophy fa-3x text-warning mb-3"></i>
+                    <h5>🏆 Track Progress</h5>
+                    <p class="text-muted">See your scores and master every subject!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

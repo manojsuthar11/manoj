@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="hero-section">
+            <div class="container">
+                <h1 class="display-4 fw-bold mb-4">🌌 Control Center</h1>
+                <p class="lead mb-0">Upload documents → Get instant quizzes!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Upload Area -->
+    <div class="col-lg-4 mb-4">
+        <div class="card text-center upload-area h-100" id="uploadArea">
+            <i class="fas fa-cloud-upload-alt fa-4x text-primary mb-3"></i>
+            <h4>🚀 Upload Document</h4>
+            <p class="text-muted mb-4">PDF or Word files (.pdf, .docx)</p>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <input type="file" class="form-control form-control-lg" 
+                           name="file" accept=".pdf,.docx,.doc" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill">
+                    <i class="fas fa-magic me-2"></i>✨ Generate Quiz Magic!
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Your Quizzes -->
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-list me-2 text-primary"></i>Your Cosmic Quizzes</h5>
+                <span class="badge bg-primary rounded-pill">{{ docs|length }} documents</span>
+            </div>
+            <div class="card-body p-0">
+                {% if docs %}
+                    <div class="list-group list-group-flush">
+                        {% for doc in docs %}
+                        <a href="{{ url_for('quiz', doc_id=doc.id) }}" class="list-group-item list-group-item-action px-4 py-3">
+                            <div class="d-flex w-100 justify-content-between">
+                                <div>
+                                    <h6 class="mb-1">{{ doc.original_name[:40] }}{% if doc.original_name|length > 40 %}...{% endif %}</h6>
+                                    <small class="text-muted">{{ doc.created_at }}</small>
+                                </div>
+                                <span class="badge bg-success rounded-pill">
+                                    <i class="fas fa-play me-1"></i>Start Quiz
+                                </span>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-folder-open fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted mb-3">No documents yet!</h5>
+                        <p class="text-muted">Upload your first PDF to see magic happen ✨</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const uploadArea = document.getElementById('uploadArea');
+const uploadForm = document.getElementById('uploadForm');
+
+uploadForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    
+    uploadArea.innerHTML = `
+        <div class="text-center p-5">
+            <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;"></div>
+            <h4>✨ Generating Quiz Magic...</h4>
+            <p class="text-muted">Reading your document...</p>
+        </div>
+    `;
+    
+    fetch('/upload', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.text())
+    .then(() => {
+        location.reload();
+    })
+    .catch(() => {
+        alert('Upload failed! Try again.');
+        location.reload();
+    });
+});
+</script>
+{% endblock %}
