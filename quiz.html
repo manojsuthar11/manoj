@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+<style>
+.question-card { 
+    background: linear-gradient(145deg, #FFD700, #FFA500); 
+    border-radius: 20px; 
+    padding: 30px; 
+    margin-bottom: 30px; 
+    box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+}
+.option-label { 
+    background: white; 
+    padding: 20px; 
+    margin: 10px 0; 
+    border-radius: 15px; 
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+</style>
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card">
+                <div class="card-header text-center py-4 bg-warning">
+                    <h1>🌟 {{ doc.original_name }}</h1>
+                    <p>{{ questions|length }} Questions from your PDF</p>
+                </div>
+                <div class="card-body">
+                    <form id="quizForm">
+                        {% for question in questions %}
+                        <div class="question-card">
+                            <h5>Q{{ loop.index }}. {{ question.question }}</h5>
+                            
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input" name="q{{ question.id }}" value="A" id="q{{ question.id }}A">
+                                <label class="form-check-label option-label w-100" for="q{{ question.id }}A">
+                                    <span class="badge bg-primary me-3">A</span> {{ question.option_a }}
+                                </label>
+                            </div>
+                            
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input" name="q{{ question.id }}" value="B" id="q{{ question.id }}B">
+                                <label class="form-check-label option-label w-100" for="q{{ question.id }}B">
+                                    <span class="badge bg-success me-3">B</span> {{ question.option_b }}
+                                </label>
+                            </div>
+                            
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input" name="q{{ question.id }}" value="C" id="q{{ question.id }}C">
+                                <label class="form-check-label option-label w-100" for="q{{ question.id }}C">
+                                    <span class="badge bg-info me-3">C</span> {{ question.option_c }}
+                                </label>
+                            </div>
+                            
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input" name="q{{ question.id }}" value="D" id="q{{ question.id }}D">
+                                <label class="form-check-label option-label w-100" for="q{{ question.id }}D">
+                                    <span class="badge bg-danger me-3">D</span> {{ question.option_d }}
+                                </label>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        
+                        <div class="text-center mt-5">
+                            <button type="submit" class="btn btn-warning btn-lg px-5 py-3">Get Your Score!</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('quizForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const answers = {};
+    document.querySelectorAll('input[type="radio"]:checked').forEach(r => {
+        answers[r.name.replace('q', '')] = r.value;
+    });
+    fetch(`/submit_quiz/{{ doc.id }}`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({answers: answers})
+    }).then(r => r.json()).then(data => {
+        alert(`🎉 Score: ${data.score}/${data.total} (${data.percentage}%)!`);
+    });
+});
+</script>
+{% endblock %}
